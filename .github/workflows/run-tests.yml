@@ -51,6 +51,11 @@ jobs:
           echo "::add-matcher::${{ runner.tool_cache }}/php.json"
           echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
 
+      # Pint releases without advisory PKSA-dsy9-9bhh-pkx6 need PHP 8.3; tests and PHPStan don't use Pint.
+      - name: Drop Pint on PHP 8.2
+        if: matrix.php == '8.2'
+        run: composer remove laravel/pint --dev --no-update --no-interaction
+
       - name: Install dependencies
         run: composer update --${{ matrix.stability }} --prefer-dist --no-interaction
 
